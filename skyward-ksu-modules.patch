@@ -1,0 +1,802 @@
+diff --git a/crates/skyward-ui/locales/de.toml b/crates/skyward-ui/locales/de.toml
+index 127caa3..f3e7f93 100644
+--- a/crates/skyward-ui/locales/de.toml
++++ b/crates/skyward-ui/locales/de.toml
+@@ -610,6 +610,7 @@ mount = "Einhängen"
+ wipe = "Daten löschen"
+ relabel = "SELinux-Kontexte reparieren"
+ filesystems = "Dateisysteme"
++modules = "Module"
+ 
+ [home]
+ tap_to_see_why = "Für Details tippen"
+@@ -1565,3 +1566,12 @@ none = "Hier gibt es nichts zu installieren"
+ no_usb_drive = "Kein USB-Stick"
+ connect_usb_drive = "Schließe einen USB-Stick über OTG an, um seine Dateien hier zu sehen."
+ usb_drive_format = "Nutze einen USB-Stick, der mit FAT32 oder exFAT formatiert ist. {why}"
++
++[modules]
++none = "Keine Module installiert"
++loading = "Module werden gelesen…"
++remove = "Entfernen"
++ask_delete = "{name} entfernen? Zum Löschen wischen"
++ask_delete_plain = "Dieses Modul entfernen? Zum Löschen wischen"
++failed = "Module konnten nicht gelesen werden: {why}"
++unlock_first = "Entsperren Sie die Datenträgerpartition, um ihre Module zu sehen"
+diff --git a/crates/skyward-ui/locales/en.toml b/crates/skyward-ui/locales/en.toml
+index f0fdec6..dbcfaf7 100644
+--- a/crates/skyward-ui/locales/en.toml
++++ b/crates/skyward-ui/locales/en.toml
+@@ -697,6 +697,18 @@ mount = "Mount"
+ wipe = "Wipe data"
+ relabel = "Fix SELinux contexts"
+ filesystems = "Filesystems"
++modules = "Modules"
++
++# KernelSU script modules under /data/adb/modules: listed, turned on or off,
++# and removed here; modules are not flashed on this page.
++[modules]
++none = "No modules installed"
++loading = "Reading modules…"
++remove = "Remove"
++ask_delete = "Remove {name}? Swipe to delete"
++ask_delete_plain = "Remove this module? Swipe to delete"
++failed = "Couldn't read the modules: {why}"
++unlock_first = "Unlock the data partition to see its modules"
+ 
+ [home]
+ # Under the word that the second system did not start.
+diff --git a/crates/skyward-ui/locales/es.toml b/crates/skyward-ui/locales/es.toml
+index bafa444..4bb2504 100644
+--- a/crates/skyward-ui/locales/es.toml
++++ b/crates/skyward-ui/locales/es.toml
+@@ -615,6 +615,7 @@ mount = "Montar"
+ wipe = "Borrar datos"
+ relabel = "Corregir contextos SELinux"
+ filesystems = "Sistemas de archivos"
++modules = "Módulos"
+ 
+ [home]
+ tap_to_see_why = "Toca para ver el motivo"
+@@ -1579,3 +1580,12 @@ none = "Aquí no hay nada que instalar"
+ no_usb_drive = "Sin unidad USB"
+ connect_usb_drive = "Conecta una unidad USB por OTG para ver aquí sus archivos."
+ usb_drive_format = "Usa una unidad USB con formato FAT32 o exFAT. {why}"
++
++[modules]
++none = "No hay módulos instalados"
++loading = "Leyendo módulos…"
++remove = "Quitar"
++ask_delete = "¿Quitar {name}? Desliza para eliminar"
++ask_delete_plain = "¿Quitar este módulo? Desliza para eliminar"
++failed = "No se pudieron leer los módulos: {why}"
++unlock_first = "Desbloquea la partición de datos para ver sus módulos"
+diff --git a/crates/skyward-ui/locales/fr.toml b/crates/skyward-ui/locales/fr.toml
+index d54f770..5ddfb3a 100644
+--- a/crates/skyward-ui/locales/fr.toml
++++ b/crates/skyward-ui/locales/fr.toml
+@@ -615,6 +615,7 @@ mount = "Montage"
+ wipe = "Effacer les données"
+ relabel = "Corriger les contextes SELinux"
+ filesystems = "Systèmes de fichiers"
++modules = "Modules"
+ 
+ [home]
+ tap_to_see_why = "Appuyez pour voir pourquoi"
+@@ -1579,3 +1580,12 @@ none = "Rien à installer ici"
+ no_usb_drive = "Aucune clé USB"
+ connect_usb_drive = "Connectez une clé USB via OTG pour voir ses fichiers ici."
+ usb_drive_format = "Utilisez une clé USB formatée en FAT32 ou exFAT. {why}"
++
++[modules]
++none = "Aucun module installé"
++loading = "Lecture des modules…"
++remove = "Retirer"
++ask_delete = "Retirer {name} ? Glissez pour supprimer"
++ask_delete_plain = "Retirer ce module ? Glissez pour supprimer"
++failed = "Impossible de lire les modules : {why}"
++unlock_first = "Déverrouillez la partition de données pour voir ses modules"
+diff --git a/crates/skyward-ui/locales/id.toml b/crates/skyward-ui/locales/id.toml
+index 9eb98ab..0730eec 100644
+--- a/crates/skyward-ui/locales/id.toml
++++ b/crates/skyward-ui/locales/id.toml
+@@ -605,6 +605,7 @@ mount = "Mount"
+ wipe = "Hapus data"
+ relabel = "Perbaiki konteks SELinux"
+ filesystems = "Sistem file"
++modules = "Modul"
+ 
+ [home]
+ tap_to_see_why = "Ketuk untuk lihat sebabnya"
+@@ -1551,3 +1552,12 @@ none = "Tidak ada yang dapat diinstal di sini"
+ no_usb_drive = "Tidak ada drive USB"
+ connect_usb_drive = "Hubungkan drive USB melalui OTG untuk melihat filenya di sini."
+ usb_drive_format = "Gunakan drive USB berformat FAT32 atau exFAT. {why}"
++
++[modules]
++none = "Tidak ada modul terpasang"
++loading = "Membaca modul…"
++remove = "Hapus"
++ask_delete = "Hapus {name}? Geser untuk menghapus"
++ask_delete_plain = "Hapus modul ini? Geser untuk menghapus"
++failed = "Gagal membaca modul: {why}"
++unlock_first = "Buka kunci partisi data untuk melihat modulnya"
+diff --git a/crates/skyward-ui/locales/it.toml b/crates/skyward-ui/locales/it.toml
+index 519d6e3..4cee4fe 100644
+--- a/crates/skyward-ui/locales/it.toml
++++ b/crates/skyward-ui/locales/it.toml
+@@ -615,6 +615,7 @@ mount = "Monta"
+ wipe = "Cancella dati"
+ relabel = "Correggi contesti SELinux"
+ filesystems = "File system"
++modules = "Moduli"
+ 
+ [home]
+ tap_to_see_why = "Tocca per vedere il motivo"
+@@ -1579,3 +1580,12 @@ none = "Qui non c'è nulla da installare"
+ no_usb_drive = "Nessuna unità USB"
+ connect_usb_drive = "Collega un'unità USB tramite OTG per vederne qui i file."
+ usb_drive_format = "Usa un'unità USB formattata in FAT32 o exFAT. {why}"
++
++[modules]
++none = "Nessun modulo installato"
++loading = "Lettura dei moduli…"
++remove = "Rimuovi"
++ask_delete = "Rimuovere {name}? Scorri per eliminare"
++ask_delete_plain = "Rimuovere questo modulo? Scorri per eliminare"
++failed = "Impossibile leggere i moduli: {why}"
++unlock_first = "Sblocca la partizione dati per vedere i suoi moduli"
+diff --git a/crates/skyward-ui/locales/ja.toml b/crates/skyward-ui/locales/ja.toml
+index 1c057b5..3509b87 100644
+--- a/crates/skyward-ui/locales/ja.toml
++++ b/crates/skyward-ui/locales/ja.toml
+@@ -605,6 +605,7 @@ mount = "マウント"
+ wipe = "データを消去"
+ relabel = "SELinux コンテキストを修復"
+ filesystems = "ファイルシステム"
++modules = "モジュール"
+ 
+ [home]
+ tap_to_see_why = "タップして原因を表示"
+@@ -1551,3 +1552,12 @@ none = "インストールできるファイルなし"
+ no_usb_drive = "USB ドライブなし"
+ connect_usb_drive = "OTG で USB ドライブを接続すると、ここにファイルが表示されます。"
+ usb_drive_format = "FAT32 または exFAT でフォーマットした USB ドライブを使用してください。{why}"
++
++[modules]
++none = "インストールされたモジュールはありません"
++loading = "モジュールを読み込み中…"
++remove = "削除"
++ask_delete = "{name} を削除しますか？スワイプして削除"
++ask_delete_plain = "このモジュールを削除しますか？スワイプして削除"
++failed = "モジュールを読み込めません: {why}"
++unlock_first = "モジュールを表示するにはデータパーティションを解除してください"
+diff --git a/crates/skyward-ui/locales/pl.toml b/crates/skyward-ui/locales/pl.toml
+index cdcd94d..bd4010a 100644
+--- a/crates/skyward-ui/locales/pl.toml
++++ b/crates/skyward-ui/locales/pl.toml
+@@ -620,6 +620,7 @@ mount = "Montowanie"
+ wipe = "Czyszczenie danych"
+ relabel = "Konteksty SELinux"
+ filesystems = "Systemy plików"
++modules = "Moduły"
+ 
+ [home]
+ tap_to_see_why = "Kliknij, aby poznać powód"
+@@ -1593,3 +1594,12 @@ none = "Brak plików do instalacji"
+ no_usb_drive = "Brak dysku USB"
+ connect_usb_drive = "Podłącz dysk USB przez OTG, aby zobaczyć tutaj jego pliki."
+ usb_drive_format = "Użyj dysku USB sformatowanego jako FAT32 lub exFAT. {why}"
++
++[modules]
++none = "Brak zainstalowanych modułów"
++loading = "Odczytywanie modułów…"
++remove = "Usuń"
++ask_delete = "Usunąć {name}? Przesuń, aby usunąć"
++ask_delete_plain = "Usunąć ten moduł? Przesuń, aby usunąć"
++failed = "Nie udało się odczytać modułów: {why}"
++unlock_first = "Odblokuj partycję danych, aby zobaczyć jej moduły"
+diff --git a/crates/skyward-ui/locales/pt-BR.toml b/crates/skyward-ui/locales/pt-BR.toml
+index 72a1107..f2650c3 100644
+--- a/crates/skyward-ui/locales/pt-BR.toml
++++ b/crates/skyward-ui/locales/pt-BR.toml
+@@ -615,6 +615,7 @@ mount = "Montar"
+ wipe = "Limpar dados"
+ relabel = "Corrigir contextos SELinux"
+ filesystems = "Sistemas de arquivos"
++modules = "Módulos"
+ 
+ [home]
+ tap_to_see_why = "Toque para ver o motivo"
+@@ -1579,3 +1580,12 @@ none = "Nada para instalar aqui"
+ no_usb_drive = "Nenhum drive USB"
+ connect_usb_drive = "Conecte um drive USB por OTG para ver os arquivos dele aqui."
+ usb_drive_format = "Use um drive USB formatado em FAT32 ou exFAT. {why}"
++
++[modules]
++none = "Nenhum módulo instalado"
++loading = "Lendo módulos…"
++remove = "Remover"
++ask_delete = "Remover {name}? Deslize para excluir"
++ask_delete_plain = "Remover este módulo? Deslize para excluir"
++failed = "Não foi possível ler os módulos: {why}"
++unlock_first = "Desbloqueie a partição de dados para ver seus módulos"
+diff --git a/crates/skyward-ui/locales/ru.toml b/crates/skyward-ui/locales/ru.toml
+index b215751..eb5ec2d 100644
+--- a/crates/skyward-ui/locales/ru.toml
++++ b/crates/skyward-ui/locales/ru.toml
+@@ -620,6 +620,7 @@ mount = "Монтирование"
+ wipe = "Очистка данных"
+ relabel = "Исправить контексты SELinux"
+ filesystems = "Файловые системы"
++modules = "Модули"
+ 
+ [home]
+ tap_to_see_why = "Нажмите, чтобы узнать причину"
+@@ -1593,3 +1594,12 @@ none = "Здесь нечего устанавливать"
+ no_usb_drive = "Нет USB-накопителя"
+ connect_usb_drive = "Подключите USB-накопитель через OTG, чтобы увидеть здесь его файлы."
+ usb_drive_format = "Используйте USB-накопитель, отформатированный в FAT32 или exFAT. {why}"
++
++[modules]
++none = "Нет установленных модулей"
++loading = "Чтение модулей…"
++remove = "Удалить"
++ask_delete = "Удалить {name}? Проведите, чтобы удалить"
++ask_delete_plain = "Удалить этот модуль? Проведите, чтобы удалить"
++failed = "Не удалось прочитать модули: {why}"
++unlock_first = "Разблокируйте раздел данных, чтобы увидеть его модули"
+diff --git a/crates/skyward-ui/locales/tr.toml b/crates/skyward-ui/locales/tr.toml
+index 675142c..ecbed07 100644
+--- a/crates/skyward-ui/locales/tr.toml
++++ b/crates/skyward-ui/locales/tr.toml
+@@ -610,6 +610,7 @@ mount = "Bağla"
+ wipe = "Verileri temizle"
+ relabel = "SELinux bağlamlarını düzelt"
+ filesystems = "Dosya sistemleri"
++modules = "Modüller"
+ 
+ [home]
+ tap_to_see_why = "Nedenini görmek için dokunun"
+@@ -1565,3 +1566,12 @@ none = "Burada yüklenecek bir şey yok"
+ no_usb_drive = "USB bellek yok"
+ connect_usb_drive = "Dosyalarını burada görmek için OTG ile bir USB bellek bağlayın."
+ usb_drive_format = "FAT32 veya exFAT olarak biçimlendirilmiş bir USB bellek kullanın. {why}"
++
++[modules]
++none = "Kurulu modül yok"
++loading = "Modüller okunuyor…"
++remove = "Kaldır"
++ask_delete = "{name} kaldırılsın mı? Silmek için kaydır"
++ask_delete_plain = "Bu modül kaldırılsın mı? Silmek için kaydır"
++failed = "Modüller okunamadı: {why}"
++unlock_first = "Modüllerini görmek için veri bölümünün kilidini açın"
+diff --git a/crates/skyward-ui/locales/uk.toml b/crates/skyward-ui/locales/uk.toml
+index 8c06fde..d07af7f 100644
+--- a/crates/skyward-ui/locales/uk.toml
++++ b/crates/skyward-ui/locales/uk.toml
+@@ -620,6 +620,7 @@ mount = "Монтування"
+ wipe = "Очищення даних"
+ relabel = "Виправлення контекстів SELinux"
+ filesystems = "Файлові системи"
++modules = "Модулі"
+ 
+ [home]
+ tap_to_see_why = "Торкніться, щоб побачити причину"
+@@ -1593,3 +1594,12 @@ none = "Тут немає чого встановлювати"
+ no_usb_drive = "USB-накопичувача немає"
+ connect_usb_drive = "Під’єднайте USB-накопичувач через OTG, щоб побачити тут його файли."
+ usb_drive_format = "Використовуйте USB-накопичувач, відформатований у FAT32 або exFAT. {why}"
++
++[modules]
++none = "Немає встановлених модулів"
++loading = "Читання модулів…"
++remove = "Видалити"
++ask_delete = "Видалити {name}? Проведіть, щоб видалити"
++ask_delete_plain = "Видалити цей модуль? Проведіть, щоб видалити"
++failed = "Не вдалося прочитати модулі: {why}"
++unlock_first = "Розблокуйте розділ даних, щоб побачити його модулі"
+diff --git a/crates/skyward-ui/locales/vi.toml b/crates/skyward-ui/locales/vi.toml
+index f020627..10a329b 100644
+--- a/crates/skyward-ui/locales/vi.toml
++++ b/crates/skyward-ui/locales/vi.toml
+@@ -610,6 +610,7 @@ mount = "Gắn kết"
+ wipe = "Xóa dữ liệu"
+ relabel = "Sửa ngữ cảnh SELinux"
+ filesystems = "Hệ thống tệp"
++modules = "Mô-đun"
+ 
+ [home]
+ tap_to_see_why = "Nhấn để xem lý do"
+@@ -1565,3 +1566,12 @@ none = "Không có gì để cài ở đây"
+ no_usb_drive = "Không có ổ USB"
+ connect_usb_drive = "Kết nối ổ USB qua OTG để xem các tệp của nó tại đây."
+ usb_drive_format = "Hãy dùng ổ USB định dạng FAT32 hoặc exFAT. {why}"
++
++[modules]
++none = "Không có mô-đun nào được cài"
++loading = "Đang đọc mô-đun…"
++remove = "Xóa"
++ask_delete = "Xóa {name}? Vuốt để xóa"
++ask_delete_plain = "Xóa mô-đun này? Vuốt để xóa"
++failed = "Không thể đọc các mô-đun: {why}"
++unlock_first = "Mở khóa phân vùng dữ liệu để xem các mô-đun của nó"
+diff --git a/crates/skyward-ui/locales/zh-Hans.toml b/crates/skyward-ui/locales/zh-Hans.toml
+index f788ebf..1062f87 100644
+--- a/crates/skyward-ui/locales/zh-Hans.toml
++++ b/crates/skyward-ui/locales/zh-Hans.toml
+@@ -605,6 +605,7 @@ mount = "挂载"
+ wipe = "清除数据"
+ relabel = "修复 SELinux 上下文"
+ filesystems = "文件系统"
++modules = "模块"
+ 
+ [home]
+ tap_to_see_why = "点按查看原因"
+@@ -1551,3 +1552,12 @@ none = "暂无可安装的文件"
+ no_usb_drive = "未连接 U 盘"
+ connect_usb_drive = "通过 OTG 连接 U 盘后，将在此显示其中的文件。"
+ usb_drive_format = "请使用 FAT32 或 exFAT 格式的 U 盘。{why}"
++
++[modules]
++none = "未安装任何模块"
++loading = "正在读取模块…"
++remove = "移除"
++ask_delete = "移除 {name}？滑动以删除"
++ask_delete_plain = "移除该模块？滑动以删除"
++failed = "无法读取模块：{why}"
++unlock_first = "解锁数据分区后查看其模块"
+diff --git a/crates/skyward-ui/locales/zh-Hant.toml b/crates/skyward-ui/locales/zh-Hant.toml
+index e6d2020..d6b60e6 100644
+--- a/crates/skyward-ui/locales/zh-Hant.toml
++++ b/crates/skyward-ui/locales/zh-Hant.toml
+@@ -605,6 +605,7 @@ mount = "掛載"
+ wipe = "清除資料"
+ relabel = "修復 SELinux 上下文"
+ filesystems = "檔案系統"
++modules = "模組"
+ 
+ [home]
+ tap_to_see_why = "點按查看原因"
+@@ -1551,3 +1552,12 @@ none = "沒有可安裝的檔案"
+ no_usb_drive = "未連接 USB 隨身碟"
+ connect_usb_drive = "透過 OTG 連接 USB 隨身碟後，將在此顯示其中的檔案。"
+ usb_drive_format = "請使用 FAT32 或 exFAT 格式的 USB 隨身碟。{why}"
++
++[modules]
++none = "未安裝任何模組"
++loading = "正在讀取模組…"
++remove = "移除"
++ask_delete = "移除 {name}？滑動以刪除"
++ask_delete_plain = "移除該模組？滑動以刪除"
++failed = "無法讀取模組：{why}"
++unlock_first = "解鎖資料分割區後檢視其模組"
+diff --git a/crates/skyward-ui/src/app/act.rs b/crates/skyward-ui/src/app/act.rs
+index 71da674..5117182 100644
+--- a/crates/skyward-ui/src/app/act.rs
++++ b/crates/skyward-ui/src/app/act.rs
+@@ -101,6 +101,15 @@ impl App {
+                 let base = row.base.clone();
+                 return vec![if row.mounted { Effect::Unmount(base) } else { Effect::Mount(base) }];
+             }
++            // Toggling a module asks the runtime to write or remove its empty
++            // `disable` marker, then re-read the list.
++            Action::ModuleToggle(i) => return vec![Effect::ModuleToggle(i)],
++            // Marking a module for removal asks for a swipe before it goes.
++            Action::AskDeleteModule(i) => {
++                self.state.asking_delete_module = Some(i);
++                self.state.confirm = 0.0;
++                self.refresh();
++            }
+             Action::RebootTarget(i) => {
+                 self.state.reboot = i;
+                 // What emergency download does stands above its control,
+@@ -992,6 +1001,13 @@ impl App {
+                     self.refresh();
+                 }
+             }
++            Confirm::DeleteModule => {
++                if let Some(i) = self.state.asking_delete_module {
++                    fx.push(Effect::ModuleDelete(i));
++                    self.state.asking_delete_module = None;
++                    self.refresh();
++                }
++            }
+         }
+         fx
+     }
+diff --git a/crates/skyward-ui/src/app/filesystem.rs b/crates/skyward-ui/src/app/filesystem.rs
+index 2173132..383ed07 100644
+--- a/crates/skyward-ui/src/app/filesystem.rs
++++ b/crates/skyward-ui/src/app/filesystem.rs
+@@ -111,6 +111,13 @@ impl App {
+         self.refresh();
+     }
+ 
++    /// The KernelSU modules the modules page asked the runtime to read,
++    /// kept on show; a failed read keeps why it failed.
++    pub fn set_modules(&mut self, modules: Result<Vec<KsuModule>, String>) {
++        self.state.modules = Some(modules);
++        self.refresh();
++    }
++
+     /// The partition the page of one shows.
+     pub(super) fn fs_row(&self) -> Option<&FsRow> {
+         self.state.filesystems.as_ref()?.as_ref().ok()?.get(self.state.fs_chosen)
+diff --git a/crates/skyward-ui/src/app/mod.rs b/crates/skyward-ui/src/app/mod.rs
+index 35ca597..675ab3b 100644
+--- a/crates/skyward-ui/src/app/mod.rs
++++ b/crates/skyward-ui/src/app/mod.rs
+@@ -218,6 +218,9 @@ pub enum Screen {
+     /// A network added by hand: its name, how it is protected and its
+     /// password, typed on the screen's keyboard.
+     WlanAdd,
++    /// The KernelSU script modules installed under `/data/adb/modules`:
++    /// list them, enable or disable them and delete them.
++    Modules,
+ }
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -260,6 +263,8 @@ pub enum Confirm {
+     RemoveSystem,
+     /// Install the system the installer holds with the room chosen.
+     InstallSystem,
++    /// Delete the module the modules page has marked for removal.
++    DeleteModule,
+ }
+ 
+ /// What a control does when touched.
+@@ -465,6 +470,12 @@ pub enum Action {
+     UpdateSkyward,
+     /// Stop downloading the build.
+     StopSkywardUpdate,
++    /// Toggle the module at the given row on the modules page: an empty
++    /// `disable` file disables it, removing it enables it.
++    ModuleToggle(usize),
++    /// Mark the module at the given row for deletion, asking for a swipe
++    /// to confirm before it is removed.
++    AskDeleteModule(usize),
+     /// A control whose work is not wired up yet; touching it says so.
+     Unavailable(&'static str),
+ }
+@@ -710,6 +721,16 @@ pub enum Effect {
+     /// Merge the update that waits in the slot the phone runs from,
+     /// telling how it goes with [`App::set_update`].
+     Merge,
++    /// Read the KernelSU modules under `/data/adb/modules`, telling what
++    /// they are and whether each is enabled with [`App::set_modules`].
++    ReadModules,
++    /// Enable or disable the module at `row` by writing or removing its
++    /// empty `disable` marker, then re-read the list with
++    /// [`App::set_modules`].
++    ModuleToggle(usize),
++    /// Remove the module at `row` and re-read the list with
++    /// [`App::set_modules`].
++    ModuleDelete(usize),
+ }
+ 
+ enum Drag {
+diff --git a/crates/skyward-ui/src/app/nav.rs b/crates/skyward-ui/src/app/nav.rs
+index 2759fda..42c58bd 100644
+--- a/crates/skyward-ui/src/app/nav.rs
++++ b/crates/skyward-ui/src/app/nav.rs
+@@ -134,6 +134,9 @@ impl App {
+             Screen::Restore => fx.push(self.find_backups()),
+             s @ (Screen::Wipe | Screen::FactoryReset) if left != Screen::FactoryReset => fx.extend(self.arrive_at(s)),
+             Screen::Filesystem | Screen::Filesystems if left == Screen::PartWork => fx.push(Effect::ReadFilesystems),
++            // Coming back to the modules page re-reads the list: a module may
++            // have been enabled, disabled or removed since.
++            Screen::Modules => fx.push(Effect::ReadModules),
+             _ => {}
+         }
+         fx
+@@ -189,6 +192,8 @@ impl App {
+                 self.state.file = None;
+                 self.state.asking_delete = false;
+             }
++            // Leaving the modules page puts the deletion asked for down.
++            Screen::Modules => self.state.asking_delete_module = None,
+             // Going back from the editor first closes what is open over
+             // its text, one thing at a time: the list under its round
+             // button, the bar over the keyboard, then the keyboard. A file
+@@ -360,6 +365,7 @@ impl App {
+         match s {
+             Screen::Mount => vec![Effect::ReadMounts],
+             Screen::Filesystems => vec![Effect::ReadFilesystems],
++            Screen::Modules => vec![Effect::ReadModules],
+             Screen::Slot | Screen::Reboot => vec![Effect::ReadSlots],
+             Screen::Systems => vec![Effect::ReadSystems],
+             Screen::Restore => vec![self.find_backups()],
+diff --git a/crates/skyward-ui/src/app/state.rs b/crates/skyward-ui/src/app/state.rs
+index 5b974ec..48b9538 100644
+--- a/crates/skyward-ui/src/app/state.rs
++++ b/crates/skyward-ui/src/app/state.rs
+@@ -16,6 +16,21 @@ pub enum Missing {
+     Details,
+ }
+ 
++/// One KernelSU script module under `/data/adb/modules`, as the runtime read
++/// it: its folder name, the name it shows from its `module.prop` and whether
++/// it is enabled (an empty `disable` file disables it).
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct KsuModule {
++    /// The folder name under `/data/adb/modules`, which is also its id.
++    pub id: String,
++    /// The name read from `module.prop`, or the id where the file has none.
++    pub name: String,
++    /// The version read from `module.prop`, shown under the name.
++    pub version: String,
++    /// Enabled means no empty `disable` marker sits in the folder.
++    pub enabled: bool,
++}
++
+ /// Choices the pages show and the user changes, and where installing
+ /// stands.
+ #[derive(Clone, Debug, PartialEq)]
+@@ -264,6 +279,12 @@ pub struct State {
+     pub skyward_job: Option<SkywardJob>,
+     /// How fast data went over the network joined in the last second.
+     pub traffic: Traffic,
++    /// The KernelSU modules as the runtime last read them, or why it could
++    /// not; none until the modules page has read them.
++    pub modules: Option<Result<Vec<KsuModule>, String>>,
++    /// The module the modules page has marked for removal, and the row it
++    /// sits at, while a swipe confirms the deletion.
++    pub asking_delete_module: Option<usize>,
+ }
+ 
+ impl Default for State {
+@@ -372,6 +393,8 @@ impl Default for State {
+             skyward_check: SkywardCheck::Idle,
+             skyward_job: None,
+             traffic: Traffic::default(),
++            modules: None,
++            asking_delete_module: None,
+         }
+     }
+ }
+diff --git a/crates/skyward-ui/src/pages.rs b/crates/skyward-ui/src/pages.rs
+index 620f82b..623e4c0 100644
+--- a/crates/skyward-ui/src/pages.rs
++++ b/crates/skyward-ui/src/pages.rs
+@@ -38,6 +38,7 @@ const PURPLE: Rgba = Rgba::rgb(0x77, 0x67, 0xf9);
+ const SLATE: Rgba = Rgba::rgb(0x8c, 0x9d, 0xb0);
+ const ORANGE: Rgba = Rgba::rgb(0xff, 0x69, 0x00);
+ const RED: Rgba = Rgba::rgb(0xfa, 0x38, 0x2e);
++const TEAL: Rgba = Rgba::rgb(0x2d, 0xc4, 0xb8);
+ 
+ /// What every page draws from: style, typefaces, the device readings, and
+ /// what the pages hold, from the choices made on them to where the data
+@@ -118,6 +119,7 @@ pub fn render(screen: Screen, cx: &Ctx) -> Frame {
+         Screen::WlanPassword => wlan_password(cx),
+         Screen::WlanNetwork => wlan_network(cx),
+         Screen::WlanAdd => wlan_add(cx),
++        Screen::Modules => modules(cx),
+     }
+ }
+ 
+@@ -147,6 +149,7 @@ pub fn confirm_label(which: Confirm, s: &State) -> (&'static str, bool) {
+             (label, true)
+         }
+         Confirm::DeleteEntry | Confirm::DeleteEntries | Confirm::DeleteBackup => (confirm::DELETE, true),
++        Confirm::DeleteModule => (confirm::DELETE, true),
+         Confirm::Install => (confirm::INSTALL, false),
+         Confirm::InstallWipe => (confirm::INSTALL_AND_WIPE, true),
+         Confirm::RunScript => (confirm::INSTALL, true),
+@@ -2033,6 +2036,83 @@ pub fn restore_backup(cx: &Ctx) -> Frame {
+     Frame::new(t, fit(c, t, bottom), out, l.pick(texts::restore::TITLE), top)
+ }
+ 
++/// The KernelSU script modules under `/data/adb/modules`: each is listed with
++/// its name and version, a switch enables or disables it, and a marked one
++/// is removed on a swipe. Modules are not flashed here; only listed, turned
++/// on or off and taken away.
++pub fn modules(cx: &Ctx) -> Frame {
++    let (t, f, s, l) = (cx.t, cx.f, cx.state, cx.state.lang);
++    let mut c = long_page(cx);
++    let mut out = Vec::new();
++    let top = t.m.content_top;
++    let title = l.pick(texts::page::MODULES);
++
++    // The modules live on the data partition, which has to be open to read
++    // them; before that the page says so rather than shows an empty list.
++    if !s.data.storage_open() {
++        let y = widgets::section_first(&mut c, t, f, top, title);
++        let y = widgets::footnote(&mut c, t, f, y, l.pick(texts::modules::UNLOCK_FIRST));
++        let open = widgets::list(&mut c, t, f, y + t.m.dp(24.0), &[Row::new(l.pick(texts::page::DECRYPT)).icon(BLUE, Icon::Lock)]);
++        out.extend(hits(&open.rows, &[Action::Open(Screen::Decrypt)]));
++        return Frame::new(t, fit(c, t, open.bottom), out, title, top);
++    }
++
++    let y = widgets::section_first(&mut c, t, f, top, title);
++    let bottom = match &s.modules {
++        None => {
++            let list = widgets::list(&mut c, t, f, y, &[Row::new(l.pick(texts::modules::LOADING)).trail(Trail::None)]);
++            list.bottom
++        }
++        Some(Err(why)) => {
++            let note = texts::modules::failed(l, why);
++            widgets::footnote(&mut c, t, f, y, &note)
++        }
+如果list.is_empty（）=>{，+Some(Ok(list)）
++            let none = widgets::list(&mut c, t, f, y, &[Row::new(l.pick(texts::modules::NONE)).trail(Trail::None)]);
++            none.bottom
++        }
++        Some(Ok(list)) => {
++            let mut rows = Vec::new();
++            let mut actions = Vec::new();
++            // Owned labels keep the borrowed &str the Row stores alive until
++            // list() consumes the rows below.
++            let mut labels: Vec<(String, String)> = Vec::new();
++            for (k, m) in list.iter().enumerate() {
++                let sub = if m.version.is_empty() { m.id.clone() } else { format!("{} · {}", m.version, m.id) };
++                labels.push((m.name.clone(), sub));
++                let (name, sub) = labels.last().unwrap();
++                // Tapping the module row turns it on or off through its switch.
++                rows.push(Row::new(name).subtitle(sub).trail(Trail::Switch(m.enabled)));
++                actions.push(Action::ModuleToggle(k));
++                // A second row marks this module for removal; the swipe below
++                // then confirms it.
++                let remove = Row::new(l.pick(texts::modules::REMOVE)).tint(t.pal.danger).trail(Trail::None);
++                rows.push(remove);
++                actions.push(Action::AskDeleteModule(k));
++            }
++            let shown = widgets::list(&mut c, t, f, y, &rows);
++            out.extend(hits(&shown.rows, &actions));
++            shown.bottom
++        }
++    };
++
++    // A module marked for removal asks for a swipe before it goes.
++    let mut bottom = bottom;
++    if let Some(k) = s.asking_delete_module {
++        let name = s.modules.as_ref().and_then(|m| m.as_ref().ok()).and_then(|list| list.get(k)).map(|m| m.name.clone());
++        let ask = match name {
++            Some(name) => texts::modules::ask_delete(l, &name),
++            None => l.pick(texts::modules::ASK_DELETE_PLAIN).to_string(),
++        };
++        let y = widgets::footnote(&mut c, t, f, bottom, &ask);
++        let (label, danger) = confirm_label(Confirm::DeleteModule, cx.state);
++        let track = widgets::confirm(&mut c, t, f, y + t.m.dp(24.0), label, danger, s.confirm);
++        out.push(Hit { rect: track, action: Action::Confirm(Confirm::DeleteModule) });
++        bottom = track.y + track.h;
++    }
++    Frame::new(t, fit(c, t, bottom), out, title, top)
++}
++
+ /// The share of its pass the part under way has done.
+ fn part_share(a: &BackupAt) -> f32 {
+     if a.of == 0 {
+@@ -2311,6 +2391,7 @@ pub fn advanced(cx: &Ctx) -> Frame {
+         Row::new(l.pick(texts::page::FILES)).icon(BLUE, Icon::Folder),
+         Row::new(l.pick(texts::page::TERMINAL)).icon(SLATE, Icon::Terminal),
+         Row::new(l.pick(texts::page::RELABEL)).icon(PURPLE, Icon::Shield),
++        Row::new(l.pick(texts::page::MODULES)).icon(TEAL, Icon::Layers),
+         Row::new(l.pick(texts::page::FILESYSTEMS)).icon(RED, Icon::Mount),
+         Row::new(l.pick(texts::page::LOGS)).icon(ORANGE, Icon::Log),
+         Row::new(l.pick(texts::page::UPDATE)).icon(GREEN, Icon::Layers).trail(Trail::Value(update_value(cx))),
+@@ -2319,6 +2400,7 @@ pub fn advanced(cx: &Ctx) -> Frame {
+         Action::Open(Screen::Files),
+         Action::Open(Screen::Terminal),
+         Action::Open(Screen::Relabel),
++        Action::Open(Screen::Modules),
+         Action::Open(Screen::Filesystems),
+         Action::Open(Screen::Logs),
+         Action::Open(Screen::Update),
+diff --git a/crates/skyward/src/ui.rs b/crates/skyward/src/ui.rs
+index de19627..0b6d889 100644
+--- a/crates/skyward/src/ui.rs
++++ b/crates/skyward/src/ui.rs
+@@ -40,7 +40,7 @@ use skyward_ui::app::{
+     App, Asked, BackupAt, BackupEnd, BackupEntry, BackupRefusal, ClashChoice, Data, DownloadEnd, Effect, EraseStop, FileKind, FileOp,
+     FileRow, FileTask, FolderRefused, FsAction, FsRow, Have, Held, ItemEnd, ItemState, JobEnd, Keep, Keys, LeftOut, LeftOutWhy, Log, LogSources,
+     Missing, MountFailure, NotUnlocked, Part, PartKind, PartStop, Place, RenameRefused, Screen, Shot, SkywardEnd, SkywardStage, Target,
+-    Touch, UsbDrive, UsbLink, Wipe, DATA_OPENING, DATA_PARTITION, DOWNLOADS, INSTALL_UNFINISHED, USB_DRIVE,
++    Touch, UsbDrive, UsbLink, Wipe, KsuModule, DATA_OPENING, DATA_PARTITION, DOWNLOADS, INSTALL_UNFINISHED, USB_DRIVE,
+ };
+ use skyward_ui::fmt::TimeZone;
+ use skyward_ui::settings::{Keeper, Kept};
+@@ -945,6 +945,48 @@ fn read_filesystems() -> Result<Vec<FsRow>> {
+     Ok(rows)
+ }
+ 
++/// Where the KernelSU script modules live once the data partition is open.
++fn modules_dir() -> PathBuf {
++    PathBuf::from("/data/adb/modules")
++}
++
++/// Read the modules under `/data/adb/modules`: each folder is a module, an
++/// empty `disable` marker inside it disables it. Its name and version come
++/// from `module.prop` where the file carries them.
++fn read_modules() -> Result<Vec<KsuModule>, String> {
++    let dir = modules_dir();
++    if !dir.exists() {
++        return Err("modules folder not found".to_string());
++    }
++    let mut modules = Vec::new();
++    for entry in fs::read_dir(&dir).map_err(|e| format!("{e:#}"))? {
++        let entry = entry.map_err(|e| format!("{e:#}"))?;
++        let path = entry.path();
++        if !path.is_dir() {
++            continue;
++        }
++        let id = entry.file_name().to_string_lossy().into_owned();
++        let disable = path.join("disable");
++        let enabled = !disable.exists();
++        let (mut name, mut version) = (id.clone(), String::new());
++        let prop = path.join("module.prop");
++        if let Ok(text) = fs::read_to_string(&prop) {
++            for line in text.lines() {
++                let Some((key, value)) = line.split_once('=') else { continue };
++                let value = value.trim().to_string();
++                match key.trim() {
++                    "name" if !value.is_empty() => name = value,
++                    "version" if !value.is_empty() => version = value,
++                    _ => {}
++                }
++            }
++        }
++        modules.push(KsuModule { id, name, version, enabled });
++    }
++    modules.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
++    Ok(modules)
++}
++
+ /// The filesystem page's partition `name` for its work: the data partition,
+ /// or the table's first entry for another.
+ fn fs_part(name: &str) -> Result<partwork::Part> {
+@@ -2940,6 +2982,28 @@ impl Pages<'_> {
+             Effect::StopRelabel => self.relabeler.as_ref().context("there is no relabeling to stop")?.stop(),
+             // Partitions that cannot be read are the page's to say.
+             Effect::ReadFilesystems => self.app.set_filesystems(read_filesystems().map_err(|e| format!("{e:#}"))),
++            // The KernelSU modules under /data/adb/modules, read once the
++            // data partition is open; a closed or missing folder says why.
++            Effect::ReadModules => self.app.set_modules(read_modules()),
++            Effect::ModuleToggle(i) => {
++                let current = self.app.state.modules.clone().and_then(|m| m.ok()).and_then(|list| list.get(i).cloned());
++                if let Some(m) = current {
++                    let at = modules_dir().join(&m.id);
++                    let disable = at.join("disable");
++                    let _ = if m.enabled { fs::File::create(&disable).map(|_| ()) } else { fs::remove_file(&disable) };
++                }
++                self.app.set_modules(read_modules());
++            }
++            Effect::ModuleDelete(i) => {
++                let modules = self.app.state.modules.clone();
++                if let Some(Ok(list)) = modules
++                    && let Some(m) = list.get(i)
++                {
++                    let at = modules_dir().join(&m.id);
++                    let _ = fs::remove_dir_all(&at);
++                }
++                self.app.set_modules(read_modules());
++            }
+             Effect::Filesystem { name, action } => self.filesystem(&name, action, now)?,
+             Effect::Backup { parts, place, compress, verify, name, note } => self.back_up(parts, place, compress, verify, (name, note), now)?,
+             Effect::Restore { place, name, parts } => self.restore(place, &name, parts, now)?,
+diff --git a/devices/annibale.toml b/devices/annibale.toml
+index 1eab42e..2f82a9b 100644
+--- a/devices/annibale.toml
++++ b/devices/annibale.toml
+@@ -70,12 +70,17 @@ probe = "http://connect.rom.miui.com/generate_204"
+ server = "https://update.miui.com/updates/miotaV3.php"
+ 
+ # The stock build the recovery is made on: the Chinese system's
+-# OS3.0.307.0, whose full update package on the phone maker's own download
++# OS4.0.7.0, whose full update package on the phone maker's own download
+ # server holds the recovery partition the recovery is built on top of.
+ [stock]
+-version = "OS3.0.307.0.WPKCNXM"
+-package = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com/OS3.0.307.0.WPKCNXM/annibale-ota_full-OS3.0.307.0.WPKCNXM-user-16.0-94dcf5f934.zip"
+-recovery = "a14d83b627ab4786881b0e88999f2800f33d251a9a174320954897c29ebc0ebe"
++version = "OS4.0.7.0.XPKCNXM"
++package = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com/OS4.0.7.0.XPKCNXM/annibale-ota_full-OS4.0.7.0.XPKCNXM-user-17.0-a54fa9e0f5.zip"
++recovery = "bdb15873fdac85995b85e124753761c23d9f9a0362ba430a60c6307ab073dcf8"
++
++# EFS partitions to back up: the modem firmware and the device's identity,
++# which a wipe would otherwise lose. Each is copied whole, as its own image.
++[backup]
++efs = ["modemst1", "modemst2", "fsg", "fsc", "persist"]
+ 
+ # qcom-hv-haptics (qcom,hv-haptics in its dtbo), whose driver says the
+电机的谐振频率与17 Ultra的一样；点击是由
