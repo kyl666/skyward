@@ -32,8 +32,8 @@ writes = [{ path = "/sys/class/touch/touch_dev/enable_touch_raw", value = "0" }]
 # kernel-post-boot in /vendor/etc/init/hw/init.qti.kernel.rc. The kernel
 # starts the CPU clusters on the performance governor, which holds them at
 # their highest clock; the script hands them to WALT, lets idle CPUs power
-# down and sets how the memory bus scales. Without it the CPUs stay at
-# their highest clock and voltage even while idle, and the phone slowly
+# down and sets how the memory bus scales. Without it the CPUs stay at their
+# highest clock and voltage even while idle, and the phone slowly
 # heats up.
 [[service]]
 path = "/vendor/bin/sh"
@@ -70,12 +70,12 @@ probe = "http://connect.rom.miui.com/generate_204"
 server = "https://update.miui.com/updates/miotaV3.php"
 
 # The stock build the recovery is made on: the Chinese system's
-# OS3.0.307.0, whose full update package on the phone maker's own download
+# OS4.0.7.0, whose full update package on the phone maker's own download
 # server holds the recovery partition the recovery is built on top of.
 [stock]
-version = "OS3.0.307.0.WPKCNXM"
-package = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com/OS3.0.307.0.WPKCNXM/annibale-ota_full-OS3.0.307.0.WPKCNXM-user-16.0-94dcf5f934.zip"
-recovery = "a14d83b627ab4786881b0e88999f2800f33d251a9a174320954897c29ebc0ebe"
+version = "OS4.0.7.0.XPKCNXM"
+package = "https://ultimateota.d.miui.com/OS4.0.7.0.XPKCNXM/annibale-ota_full-OS4.0.7.0.XPKCNXM-user-17.0-a54fa9e0f5.zip?t=1797181931&s=adb03984997958cd2f8233316d4ba413"
+recovery = "bdb15873fdac85995b85e124753761c23d9f9a0362ba430a60c6307ab073dcf8"
 
 # qcom-hv-haptics (qcom,hv-haptics in its dtbo), whose driver says the
 # motor's resonant frequency as the 17 Ultra's does; the click is made from
