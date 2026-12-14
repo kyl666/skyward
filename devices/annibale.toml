@@ -20,19 +20,17 @@ sources = ["vendor_boot", "vendor_dlkm", "vendor", "system_dlkm"]
 load = ["goodix_core"]
 
 # As on the 17 Ultra, no init script of the phone's starts touch_report:
-# the touch feature service turns the controller's raw frames into
-# touches with /odm/lib64/libtouchreport.so, and a recovery runs none of
-# it. Told through Xiaomi's touch layer, the driver has the controller
-# report positions itself; that is known of the 17 Ultra's Synaptics
-# controller and not yet tried on this phone's Goodix one.
+# the touch feature service turns the controller's raw frames into touches with
+# /odm/lib64/libtouchreport.so, and a recovery runs none of it. Told through
+# Xiaomi's touch layer, the driver has the controller report positions itself;
+# that is known of the 17 Ultra's Synaptics controller and not yet tried on this phone's Goodix one.
 [touch]
 writes = [{ path = "/sys/class/touch/touch_dev/enable_touch_raw", value = "0" }]
 
 # What the phone's own init runs once the system has finished starting, as
 # kernel-post-boot in /vendor/etc/init/hw/init.qti.kernel.rc. The kernel
 # starts the CPU clusters on the performance governor, which holds them at
-# their highest clock; the script hands them to WALT, lets idle CPUs power
-# down and sets how the memory bus scales. Without it the CPUs stay at their
+# their highest clock; the script hands them to WALT, lets idle CPUs power down and sets how the memory bus scales. Without it the CPUs stay at their
 # highest clock and voltage even while idle, and the phone slowly
 # heats up.
 [[service]]
@@ -74,7 +72,7 @@ server = "https://update.miui.com/updates/miotaV3.php"
 # server holds the recovery partition the recovery is built on top of.
 [stock]
 version = "OS4.0.7.0.XPKCNXM"
-package = "https://ultimateota.d.miui.com/OS4.0.7.0.XPKCNXM/annibale-ota_full-OS4.0.7.0.XPKCNXM-user-17.0-a54fa9e0f5.zip?t=1797181931&s=adb03984997958cd2f8233316d4ba413"
+package = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com/OS4.0.7.0.XPKCNXM/annibale-ota_full-OS4.0.7.0.XPKCNXM-user-17.0-a54fa9e0f5.zip"
 recovery = "bdb15873fdac85995b85e124753761c23d9f9a0362ba430a60c6307ab073dcf8"
 
 # qcom-hv-haptics (qcom,hv-haptics in its dtbo), whose driver says the
