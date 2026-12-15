@@ -605,6 +605,7 @@ mount = "マウント"
 wipe = "データを消去"
 relabel = "SELinux コンテキストを修復"
 filesystems = "ファイルシステム"
+modules = "モジュール"
 
 [home]
 tap_to_see_why = "タップして原因を表示"
@@ -1551,3 +1552,12 @@ none = "インストールできるファイルなし"
 no_usb_drive = "USB ドライブなし"
 connect_usb_drive = "OTG で USB ドライブを接続すると、ここにファイルが表示されます。"
 usb_drive_format = "FAT32 または exFAT でフォーマットした USB ドライブを使用してください。{why}"
+
+[modules]
+none = "インストールされたモジュールはありません"
+loading = "モジュールを読み込み中…"
+remove = "削除"
+ask_delete = "{name} を削除しますか？スワイプして削除"
+ask_delete_plain = "このモジュールを削除しますか？スワイプして削除"
+failed = "モジュールを読み込めません: {why}"
+unlock_first = "モジュールを表示するにはデータパーティションを解除してください"

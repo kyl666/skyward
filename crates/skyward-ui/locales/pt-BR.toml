@@ -615,6 +615,7 @@ mount = "Montar"
 wipe = "Limpar dados"
 relabel = "Corrigir contextos SELinux"
 filesystems = "Sistemas de arquivos"
+modules = "Módulos"
 
 [home]
 tap_to_see_why = "Toque para ver o motivo"
@@ -1579,3 +1580,12 @@ none = "Nada para instalar aqui"
 no_usb_drive = "Nenhum drive USB"
 connect_usb_drive = "Conecte um drive USB por OTG para ver os arquivos dele aqui."
 usb_drive_format = "Use um drive USB formatado em FAT32 ou exFAT. {why}"
+
+[modules]
+none = "Nenhum módulo instalado"
+loading = "Lendo módulos…"
+remove = "Remover"
+ask_delete = "Remover {name}? Deslize para excluir"
+ask_delete_plain = "Remover este módulo? Deslize para excluir"
+failed = "Não foi possível ler os módulos: {why}"
+unlock_first = "Desbloqueie a partição de dados para ver seus módulos"

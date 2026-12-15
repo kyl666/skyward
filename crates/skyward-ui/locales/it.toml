@@ -615,6 +615,7 @@ mount = "Monta"
 wipe = "Cancella dati"
 relabel = "Correggi contesti SELinux"
 filesystems = "File system"
+modules = "Moduli"
 
 [home]
 tap_to_see_why = "Tocca per vedere il motivo"
@@ -1579,3 +1580,12 @@ none = "Qui non c'è nulla da installare"
 no_usb_drive = "Nessuna unità USB"
 connect_usb_drive = "Collega un'unità USB tramite OTG per vederne qui i file."
 usb_drive_format = "Usa un'unità USB formattata in FAT32 o exFAT. {why}"
+
+[modules]
+none = "Nessun modulo installato"
+loading = "Lettura dei moduli…"
+remove = "Rimuovi"
+ask_delete = "Rimuovere {name}? Scorri per eliminare"
+ask_delete_plain = "Rimuovere questo modulo? Scorri per eliminare"
+failed = "Impossibile leggere i moduli: {why}"
+unlock_first = "Sblocca la partizione dati per vedere i suoi moduli"

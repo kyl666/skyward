@@ -40,7 +40,7 @@ use skyward_ui::app::{
     App, Asked, BackupAt, BackupEnd, BackupEntry, BackupRefusal, ClashChoice, Data, DownloadEnd, Effect, EraseStop, FileKind, FileOp,
     FileRow, FileTask, FolderRefused, FsAction, FsRow, Have, Held, ItemEnd, ItemState, JobEnd, Keep, Keys, LeftOut, LeftOutWhy, Log, LogSources,
     Missing, MountFailure, NotUnlocked, Part, PartKind, PartStop, Place, RenameRefused, Screen, Shot, SkywardEnd, SkywardStage, Target,
-    Touch, UsbDrive, UsbLink, Wipe, DATA_OPENING, DATA_PARTITION, DOWNLOADS, INSTALL_UNFINISHED, USB_DRIVE,
+    Touch, UsbDrive, UsbLink, Wipe, KsuModule, DATA_OPENING, DATA_PARTITION, DOWNLOADS, INSTALL_UNFINISHED, USB_DRIVE,
 };
 use skyward_ui::fmt::TimeZone;
 use skyward_ui::settings::{Keeper, Kept};
@@ -943,6 +943,48 @@ fn read_filesystems() -> Result<Vec<FsRow>> {
         rows.push(FsRow { name: name.to_string(), mount_point: point.to_string(), filesystem, size, others });
     }
     Ok(rows)
+}
+
+/// Where the KernelSU script modules live once the data partition is open.
+fn modules_dir() -> PathBuf {
+    PathBuf::from("/data/adb/modules")
+}
+
+/// Read the modules under `/data/adb/modules`: each folder is a module, an
+/// empty `disable` marker inside it disables it. Its name and version come
+/// from `module.prop` where the file carries them.
+fn read_modules() -> Result<Vec<KsuModule>, String> {
+    let dir = modules_dir();
+    if !dir.exists() {
+        return Err("modules folder not found".to_string());
+    }
+    let mut modules = Vec::new();
+    for entry in fs::read_dir(&dir).map_err(|e| format!("{e:#}"))? {
+        let entry = entry.map_err(|e| format!("{e:#}"))?;
+        let path = entry.path();
+        if !path.is_dir() {
+            continue;
+        }
+        let id = entry.file_name().to_string_lossy().into_owned();
+        let disable = path.join("disable");
+        let enabled = !disable.exists();
+        let (mut name, mut version) = (id.clone(), String::new());
+        let prop = path.join("module.prop");
+        if let Ok(text) = fs::read_to_string(&prop) {
+            for line in text.lines() {
+                let Some((key, value)) = line.split_once('=') else { continue };
+                let value = value.trim().to_string();
+                match key.trim() {
+                    "name" if !value.is_empty() => name = value,
+                    "version" if !value.is_empty() => version = value,
+                    _ => {}
+                }
+            }
+        }
+        modules.push(KsuModule { id, name, version, enabled });
+    }
+    modules.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+    Ok(modules)
 }
 
 /// The filesystem page's partition `name` for its work: the data partition,
@@ -2940,6 +2982,28 @@ impl Pages<'_> {
             Effect::StopRelabel => self.relabeler.as_ref().context("there is no relabeling to stop")?.stop(),
             // Partitions that cannot be read are the page's to say.
             Effect::ReadFilesystems => self.app.set_filesystems(read_filesystems().map_err(|e| format!("{e:#}"))),
+            // The KernelSU modules under /data/adb/modules, read once the
+            // data partition is open; a closed or missing folder says why.
+            Effect::ReadModules => self.app.set_modules(read_modules()),
+            Effect::ModuleToggle(i) => {
+                let current = self.app.state.modules.clone().and_then(|m| m.ok()).and_then(|list| list.get(i).cloned());
+                if let Some(m) = current {
+                    let at = modules_dir().join(&m.id);
+                    let disable = at.join("disable");
+                    let _ = if m.enabled { fs::File::create(&disable).map(|_| ()) } else { fs::remove_file(&disable) };
+                }
+                self.app.set_modules(read_modules());
+            }
+            Effect::ModuleDelete(i) => {
+                let modules = self.app.state.modules.clone();
+                if let Some(Ok(list)) = modules
+                    && let Some(m) = list.get(i)
+                {
+                    let at = modules_dir().join(&m.id);
+                    let _ = fs::remove_dir_all(&at);
+                }
+                self.app.set_modules(read_modules());
+            }
             Effect::Filesystem { name, action } => self.filesystem(&name, action, now)?,
             Effect::Backup { parts, place, compress, verify, name, note } => self.back_up(parts, place, compress, verify, (name, note), now)?,
             Effect::Restore { place, name, parts } => self.restore(place, &name, parts, now)?,

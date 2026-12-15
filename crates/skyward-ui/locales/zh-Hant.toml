@@ -605,6 +605,7 @@ mount = "掛載"
 wipe = "清除資料"
 relabel = "修復 SELinux 上下文"
 filesystems = "檔案系統"
+modules = "模組"
 
 [home]
 tap_to_see_why = "點按查看原因"
@@ -1551,3 +1552,12 @@ none = "沒有可安裝的檔案"
 no_usb_drive = "未連接 USB 隨身碟"
 connect_usb_drive = "透過 OTG 連接 USB 隨身碟後，將在此顯示其中的檔案。"
 usb_drive_format = "請使用 FAT32 或 exFAT 格式的 USB 隨身碟。{why}"
+
+[modules]
+none = "未安裝任何模組"
+loading = "正在讀取模組…"
+remove = "移除"
+ask_delete = "移除 {name}？滑動以刪除"
+ask_delete_plain = "移除該模組？滑動以刪除"
+failed = "無法讀取模組：{why}"
+unlock_first = "解鎖資料分割區後檢視其模組"

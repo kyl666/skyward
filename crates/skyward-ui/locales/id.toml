@@ -605,6 +605,7 @@ mount = "Mount"
 wipe = "Hapus data"
 relabel = "Perbaiki konteks SELinux"
 filesystems = "Sistem file"
+modules = "Modul"
 
 [home]
 tap_to_see_why = "Ketuk untuk lihat sebabnya"
@@ -1551,3 +1552,12 @@ none = "Tidak ada yang dapat diinstal di sini"
 no_usb_drive = "Tidak ada drive USB"
 connect_usb_drive = "Hubungkan drive USB melalui OTG untuk melihat filenya di sini."
 usb_drive_format = "Gunakan drive USB berformat FAT32 atau exFAT. {why}"
+
+[modules]
+none = "Tidak ada modul terpasang"
+loading = "Membaca modul…"
+remove = "Hapus"
+ask_delete = "Hapus {name}? Geser untuk menghapus"
+ask_delete_plain = "Hapus modul ini? Geser untuk menghapus"
+failed = "Gagal membaca modul: {why}"
+unlock_first = "Buka kunci partisi data untuk melihat modulnya"

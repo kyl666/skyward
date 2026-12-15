@@ -38,6 +38,7 @@ const PURPLE: Rgba = Rgba::rgb(0x77, 0x67, 0xf9);
 const SLATE: Rgba = Rgba::rgb(0x8c, 0x9d, 0xb0);
 const ORANGE: Rgba = Rgba::rgb(0xff, 0x69, 0x00);
 const RED: Rgba = Rgba::rgb(0xfa, 0x38, 0x2e);
+const TEAL: Rgba = Rgba::rgb(0x2d, 0xc4, 0xb8);
 
 /// What every page draws from: style, typefaces, the device readings, and
 /// what the pages hold, from the choices made on them to where the data
@@ -118,6 +119,7 @@ pub fn render(screen: Screen, cx: &Ctx) -> Frame {
         Screen::WlanPassword => wlan_password(cx),
         Screen::WlanNetwork => wlan_network(cx),
         Screen::WlanAdd => wlan_add(cx),
+        Screen::Modules => modules(cx),
     }
 }
 
@@ -147,6 +149,7 @@ pub fn confirm_label(which: Confirm, s: &State) -> (&'static str, bool) {
             (label, true)
         }
         Confirm::DeleteEntry | Confirm::DeleteEntries | Confirm::DeleteBackup => (confirm::DELETE, true),
+        Confirm::DeleteModule => (confirm::DELETE, true),
         Confirm::Install => (confirm::INSTALL, false),
         Confirm::InstallWipe => (confirm::INSTALL_AND_WIPE, true),
         Confirm::RunScript => (confirm::INSTALL, true),
@@ -2033,6 +2036,83 @@ pub fn restore_backup(cx: &Ctx) -> Frame {
     Frame::new(t, fit(c, t, bottom), out, l.pick(texts::restore::TITLE), top)
 }
 
+/// The KernelSU script modules under `/data/adb/modules`: each is listed with
+/// its name and version, a switch enables or disables it, and a marked one
+/// is removed on a swipe. Modules are not flashed here; only listed, turned
+/// on or off and taken away.
+pub fn modules(cx: &Ctx) -> Frame {
+    let (t, f, s, l) = (cx.t, cx.f, cx.state, cx.state.lang);
+    let mut c = long_page(cx);
+    let mut out = Vec::new();
+    let top = t.m.content_top;
+    let title = l.pick(texts::page::MODULES);
+
+    // The modules live on the data partition, which has to be open to read
+    // them; before that the page says so rather than shows an empty list.
+    if !s.data.storage_open() {
+        let y = widgets::section_first(&mut c, t, f, top, title);
+        let y = widgets::footnote(&mut c, t, f, y, l.pick(texts::modules::UNLOCK_FIRST));
+        let open = widgets::list(&mut c, t, f, y + t.m.dp(24.0), &[Row::new(l.pick(texts::page::DECRYPT)).icon(BLUE, Icon::Lock)]);
+        out.extend(hits(&open.rows, &[Action::Open(Screen::Decrypt)]));
+        return Frame::new(t, fit(c, t, open.bottom), out, title, top);
+    }
+
+    let y = widgets::section_first(&mut c, t, f, top, title);
+    let bottom = match &s.modules {
+        None => {
+            let list = widgets::list(&mut c, t, f, y, &[Row::new(l.pick(texts::modules::LOADING)).trail(Trail::None)]);
+            list.bottom
+        }
+        Some(Err(why)) => {
+            let note = texts::modules::failed(l, why);
+            widgets::footnote(&mut c, t, f, y, &note)
+        }
+        Some(Ok(list)) if list.is_empty() => {
+            let none = widgets::list(&mut c, t, f, y, &[Row::new(l.pick(texts::modules::NONE)).trail(Trail::None)]);
+            none.bottom
+        }
+        Some(Ok(list)) => {
+            let mut rows = Vec::new();
+            let mut actions = Vec::new();
+            // Owned labels keep the borrowed &str the Row stores alive until
+            // list() consumes the rows below.
+            let mut labels: Vec<(String, String)> = Vec::new();
+            for (k, m) in list.iter().enumerate() {
+                let sub = if m.version.is_empty() { m.id.clone() } else { format!("{} · {}", m.version, m.id) };
+                labels.push((m.name.clone(), sub));
+                let (name, sub) = labels.last().unwrap();
+                // Tapping the module row turns it on or off through its switch.
+                rows.push(Row::new(name).subtitle(sub).trail(Trail::Switch(m.enabled)));
+                actions.push(Action::ModuleToggle(k));
+                // A second row marks this module for removal; the swipe below
+                // then confirms it.
+                let remove = Row::new(l.pick(texts::modules::REMOVE)).tint(t.pal.danger).trail(Trail::None);
+                rows.push(remove);
+                actions.push(Action::AskDeleteModule(k));
+            }
+            let shown = widgets::list(&mut c, t, f, y, &rows);
+            out.extend(hits(&shown.rows, &actions));
+            shown.bottom
+        }
+    };
+
+    // A module marked for removal asks for a swipe before it goes.
+    let mut bottom = bottom;
+    if let Some(k) = s.asking_delete_module {
+        let name = s.modules.as_ref().and_then(|m| m.as_ref().ok()).and_then(|list| list.get(k)).map(|m| m.name.clone());
+        let ask = match name {
+            Some(name) => texts::modules::ask_delete(l, &name),
+            None => l.pick(texts::modules::ASK_DELETE_PLAIN).to_string(),
+        };
+        let y = widgets::footnote(&mut c, t, f, bottom, &ask);
+        let (label, danger) = confirm_label(Confirm::DeleteModule, cx.state);
+        let track = widgets::confirm(&mut c, t, f, y + t.m.dp(24.0), label, danger, s.confirm);
+        out.push(Hit { rect: track, action: Action::Confirm(Confirm::DeleteModule) });
+        bottom = track.y + track.h;
+    }
+    Frame::new(t, fit(c, t, bottom), out, title, top)
+}
+
 /// The share of its pass the part under way has done.
 fn part_share(a: &BackupAt) -> f32 {
     if a.of == 0 {
@@ -2311,6 +2391,7 @@ pub fn advanced(cx: &Ctx) -> Frame {
         Row::new(l.pick(texts::page::FILES)).icon(BLUE, Icon::Folder),
         Row::new(l.pick(texts::page::TERMINAL)).icon(SLATE, Icon::Terminal),
         Row::new(l.pick(texts::page::RELABEL)).icon(PURPLE, Icon::Shield),
+        Row::new(l.pick(texts::page::MODULES)).icon(TEAL, Icon::Layers),
         Row::new(l.pick(texts::page::FILESYSTEMS)).icon(RED, Icon::Mount),
         Row::new(l.pick(texts::page::LOGS)).icon(ORANGE, Icon::Log),
         Row::new(l.pick(texts::page::UPDATE)).icon(GREEN, Icon::Layers).trail(Trail::Value(update_value(cx))),
@@ -2319,6 +2400,7 @@ pub fn advanced(cx: &Ctx) -> Frame {
         Action::Open(Screen::Files),
         Action::Open(Screen::Terminal),
         Action::Open(Screen::Relabel),
+        Action::Open(Screen::Modules),
         Action::Open(Screen::Filesystems),
         Action::Open(Screen::Logs),
         Action::Open(Screen::Update),

@@ -610,6 +610,7 @@ mount = "Bağla"
 wipe = "Verileri temizle"
 relabel = "SELinux bağlamlarını düzelt"
 filesystems = "Dosya sistemleri"
+modules = "Modüller"
 
 [home]
 tap_to_see_why = "Nedenini görmek için dokunun"
@@ -1565,3 +1566,12 @@ none = "Burada yüklenecek bir şey yok"
 no_usb_drive = "USB bellek yok"
 connect_usb_drive = "Dosyalarını burada görmek için OTG ile bir USB bellek bağlayın."
 usb_drive_format = "FAT32 veya exFAT olarak biçimlendirilmiş bir USB bellek kullanın. {why}"
+
+[modules]
+none = "Kurulu modül yok"
+loading = "Modüller okunuyor…"
+remove = "Kaldır"
+ask_delete = "{name} kaldırılsın mı? Silmek için kaydır"
+ask_delete_plain = "Bu modül kaldırılsın mı? Silmek için kaydır"
+failed = "Modüller okunamadı: {why}"
+unlock_first = "Modüllerini görmek için veri bölümünün kilidini açın"

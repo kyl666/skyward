@@ -620,6 +620,7 @@ mount = "Montowanie"
 wipe = "Czyszczenie danych"
 relabel = "Konteksty SELinux"
 filesystems = "Systemy plików"
+modules = "Moduły"
 
 [home]
 tap_to_see_why = "Kliknij, aby poznać powód"
@@ -1593,3 +1594,12 @@ none = "Brak plików do instalacji"
 no_usb_drive = "Brak dysku USB"
 connect_usb_drive = "Podłącz dysk USB przez OTG, aby zobaczyć tutaj jego pliki."
 usb_drive_format = "Użyj dysku USB sformatowanego jako FAT32 lub exFAT. {why}"
+
+[modules]
+none = "Brak zainstalowanych modułów"
+loading = "Odczytywanie modułów…"
+remove = "Usuń"
+ask_delete = "Usunąć {name}? Przesuń, aby usunąć"
+ask_delete_plain = "Usunąć ten moduł? Przesuń, aby usunąć"
+failed = "Nie udało się odczytać modułów: {why}"
+unlock_first = "Odblokuj partycję danych, aby zobaczyć jej moduły"

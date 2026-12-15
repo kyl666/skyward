@@ -697,6 +697,18 @@ mount = "Mount"
 wipe = "Wipe data"
 relabel = "Fix SELinux contexts"
 filesystems = "Filesystems"
+modules = "Modules"
+
+# KernelSU script modules under /data/adb/modules: listed, turned on or off,
+# and removed here; modules are not flashed on this page.
+[modules]
+none = "No modules installed"
+loading = "Reading modules…"
+remove = "Remove"
+ask_delete = "Remove {name}? Swipe to delete"
+ask_delete_plain = "Remove this module? Swipe to delete"
+failed = "Couldn't read the modules: {why}"
+unlock_first = "Unlock the data partition to see its modules"
 
 [home]
 # Under the word that the second system did not start.

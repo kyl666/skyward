@@ -610,6 +610,7 @@ mount = "Einhängen"
 wipe = "Daten löschen"
 relabel = "SELinux-Kontexte reparieren"
 filesystems = "Dateisysteme"
+modules = "Module"
 
 [home]
 tap_to_see_why = "Für Details tippen"
@@ -1565,3 +1566,12 @@ none = "Hier gibt es nichts zu installieren"
 no_usb_drive = "Kein USB-Stick"
 connect_usb_drive = "Schließe einen USB-Stick über OTG an, um seine Dateien hier zu sehen."
 usb_drive_format = "Nutze einen USB-Stick, der mit FAT32 oder exFAT formatiert ist. {why}"
+
+[modules]
+none = "Keine Module installiert"
+loading = "Module werden gelesen…"
+remove = "Entfernen"
+ask_delete = "{name} entfernen? Zum Löschen wischen"
+ask_delete_plain = "Dieses Modul entfernen? Zum Löschen wischen"
+failed = "Module konnten nicht gelesen werden: {why}"
+unlock_first = "Entsperren Sie die Datenträgerpartition, um ihre Module zu sehen"

@@ -101,6 +101,15 @@ impl App {
                 let base = row.base.clone();
                 return vec![if row.mounted { Effect::Unmount(base) } else { Effect::Mount(base) }];
             }
+            // Toggling a module asks the runtime to write or remove its empty
+            // `disable` marker, then re-read the list.
+            Action::ModuleToggle(i) => return vec![Effect::ModuleToggle(i)],
+            // Marking a module for removal asks for a swipe before it goes.
+            Action::AskDeleteModule(i) => {
+                self.state.asking_delete_module = Some(i);
+                self.state.confirm = 0.0;
+                self.refresh();
+            }
             Action::RebootTarget(i) => {
                 self.state.reboot = i;
                 // What emergency download does stands above its control,
@@ -989,6 +998,13 @@ impl App {
                 if let Install::SystemChoosing(choice) = &self.state.install {
                     fx.push(Effect::InstallSystem { size: choice.sizes[choice.size] });
                     self.state.install = Install::Systeming { name: choice.name.clone(), stage: None };
+                    self.refresh();
+                }
+            }
+            Confirm::DeleteModule => {
+                if let Some(i) = self.state.asking_delete_module {
+                    fx.push(Effect::ModuleDelete(i));
+                    self.state.asking_delete_module = None;
                     self.refresh();
                 }
             }

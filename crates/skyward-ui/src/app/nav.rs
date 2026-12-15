@@ -134,6 +134,9 @@ impl App {
             Screen::Restore => fx.push(self.find_backups()),
             s @ (Screen::Wipe | Screen::FactoryReset) if left != Screen::FactoryReset => fx.extend(self.arrive_at(s)),
             Screen::Filesystem | Screen::Filesystems if left == Screen::PartWork => fx.push(Effect::ReadFilesystems),
+            // Coming back to the modules page re-reads the list: a module may
+            // have been enabled, disabled or removed since.
+            Screen::Modules => fx.push(Effect::ReadModules),
             _ => {}
         }
         fx
@@ -189,6 +192,8 @@ impl App {
                 self.state.file = None;
                 self.state.asking_delete = false;
             }
+            // Leaving the modules page puts the deletion asked for down.
+            Screen::Modules => self.state.asking_delete_module = None,
             // Going back from the editor first closes what is open over
             // its text, one thing at a time: the list under its round
             // button, the bar over the keyboard, then the keyboard. A file
@@ -360,6 +365,7 @@ impl App {
         match s {
             Screen::Mount => vec![Effect::ReadMounts],
             Screen::Filesystems => vec![Effect::ReadFilesystems],
+            Screen::Modules => vec![Effect::ReadModules],
             Screen::Slot | Screen::Reboot => vec![Effect::ReadSlots],
             Screen::Systems => vec![Effect::ReadSystems],
             Screen::Restore => vec![self.find_backups()],

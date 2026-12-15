@@ -218,6 +218,9 @@ pub enum Screen {
     /// A network added by hand: its name, how it is protected and its
     /// password, typed on the screen's keyboard.
     WlanAdd,
+    /// The KernelSU script modules installed under `/data/adb/modules`:
+    /// list them, enable or disable them and delete them.
+    Modules,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -111,6 +111,13 @@ impl App {
         self.refresh();
     }
 
+    /// The KernelSU modules the modules page asked the runtime to read,
+    /// kept on show; a failed read keeps why it failed.
+    pub fn set_modules(&mut self, modules: Result<Vec<KsuModule>, String>) {
+        self.state.modules = Some(modules);
+        self.refresh();
+    }
+
     /// The partition the page of one shows.
     pub(super) fn fs_row(&self) -> Option<&FsRow> {
         self.state.filesystems.as_ref()?.as_ref().ok()?.get(self.state.fs_chosen)

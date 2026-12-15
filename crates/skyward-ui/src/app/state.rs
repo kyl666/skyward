@@ -16,6 +16,21 @@ pub enum Missing {
     Details,
 }
 
+/// One KernelSU script module under `/data/adb/modules`, as the runtime read
+/// it: its folder name, the name it shows from its `module.prop` and whether
+/// it is enabled (an empty `disable` file disables it).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct KsuModule {
+    /// The folder name under `/data/adb/modules`, which is also its id.
+    pub id: String,
+    /// The name read from `module.prop`, or the id where the file has none.
+    pub name: String,
+    /// The version read from `module.prop`, shown under the name.
+    pub version: String,
+    /// Enabled means no empty `disable` marker sits in the folder.
+    pub enabled: bool,
+}
+
 /// Choices the pages show and the user changes, and where installing
 /// stands.
 #[derive(Clone, Debug, PartialEq)]
@@ -264,6 +279,12 @@ pub struct State {
     pub skyward_job: Option<SkywardJob>,
     /// How fast data went over the network joined in the last second.
     pub traffic: Traffic,
+    /// The KernelSU modules as the runtime last read them, or why it could
+    /// not; none until the modules page has read them.
+    pub modules: Option<Result<Vec<KsuModule>, String>>,
+    /// The module the modules page has marked for removal, and the row it
+    /// sits at, while a swipe confirms the deletion.
+    pub asking_delete_module: Option<usize>,
 }
 
 impl Default for State {
@@ -372,6 +393,8 @@ impl Default for State {
             skyward_check: SkywardCheck::Idle,
             skyward_job: None,
             traffic: Traffic::default(),
+            modules: None,
+            asking_delete_module: None,
         }
     }
 }
