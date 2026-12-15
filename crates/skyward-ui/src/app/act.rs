@@ -1001,7 +1001,7 @@ impl App {
                     self.refresh();
                 }
             }
-            Confirm::DeleteModule => {
+            Confirm::DeleteEntry => {
                 if let Some(i) = self.state.asking_delete_module {
                     fx.push(Effect::ModuleDelete(i));
                     self.state.asking_delete_module = None;
