@@ -238,7 +238,6 @@ pub enum Confirm {
     /// Carry out the factory reset its page has set.
     FactoryReset,
     /// Delete the entry the file page shows.
-    DeleteEntry,
     /// Delete the entries ticked in the file manager.
     DeleteEntries,
     /// Delete the backup the restore page shows.
