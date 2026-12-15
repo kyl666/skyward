@@ -148,8 +148,8 @@ pub fn confirm_label(which: Confirm, s: &State) -> (&'static str, bool) {
             };
             (label, true)
         }
-        Confirm::DeleteEntry | Confirm::DeleteEntries | Confirm::DeleteBackup => (confirm::DELETE, true),
-        Confirm::DeleteEntry => (confirm::DELETE, true),
+        Confirm::DeleteEntries | Confirm::DeleteEntries | Confirm::DeleteBackup => (confirm::DELETE, true),
+        Confirm::DeleteEntries => (confirm::DELETE, true),
         Confirm::Install => (confirm::INSTALL, false),
         Confirm::InstallWipe => (confirm::INSTALL_AND_WIPE, true),
         Confirm::RunScript => (confirm::INSTALL, true),
@@ -2105,9 +2105,9 @@ pub fn modules(cx: &Ctx) -> Frame {
             None => l.pick(texts::modules::ASK_DELETE_PLAIN).to_string(),
         };
         let y = widgets::footnote(&mut c, t, f, bottom, &ask);
-        let (label, danger) = confirm_label(Confirm::DeleteEntry, cx.state);
+        let (label, danger) = confirm_label(Confirm::DeleteEntries, cx.state);
         let track = widgets::confirm(&mut c, t, f, y + t.m.dp(24.0), label, danger, s.confirm);
-        out.push(Hit { rect: track, action: Action::Confirm(Confirm::DeleteEntry) });
+        out.push(Hit { rect: track, action: Action::Confirm(Confirm::DeleteEntries) });
         bottom = track.y + track.h;
     }
     Frame::new(t, fit(c, t, bottom), out, title, top)
@@ -3375,9 +3375,9 @@ pub fn file_info(cx: &Ctx) -> Frame {
             false => texts::files::ask_delete(l, &e.name),
         };
         let y = widgets::footnote(&mut c, t, f, actions.bottom, &what);
-        let (label, danger) = confirm_label(Confirm::DeleteEntry, cx.state);
+        let (label, danger) = confirm_label(Confirm::DeleteEntries, cx.state);
         let track = widgets::confirm(&mut c, t, f, y + t.m.dp(24.0), label, danger, s.confirm);
-        out.push(Hit { rect: track, action: Action::Confirm(Confirm::DeleteEntry) });
+        out.push(Hit { rect: track, action: Action::Confirm(Confirm::DeleteEntries) });
         bottom = track.y + track.h;
     }
     let title = l.pick(if folder { texts::files::FOLDER_INFO } else { texts::files::FILE_INFO });

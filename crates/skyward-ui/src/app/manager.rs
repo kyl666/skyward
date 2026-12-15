@@ -771,9 +771,9 @@ mod tests {
         let (f, i) = (fonts(), info());
         let mut app = in_sdcard(&f, &i);
         hold_entry(&mut app, &f, &i, 1);
-        assert!(app.frame(&f, &i).hits.iter().all(|h| h.action != Action::Confirm(Confirm::DeleteEntry)));
+        assert!(app.frame(&f, &i).hits.iter().all(|h| h.action != Action::Confirm(Confirm::DeleteEntries)));
         tap(&mut app, &f, &i, Action::AskDelete);
-        assert_eq!(swipe(&mut app, &f, &i, Confirm::DeleteEntry), vec![Effect::Delete(vec!["/sdcard/a.zip".into()])]);
+        assert_eq!(swipe(&mut app, &f, &i, Confirm::DeleteEntries), vec![Effect::Delete(vec!["/sdcard/a.zip".into()])]);
         app.file_job_started(FileTask::Delete { paths: vec!["/sdcard/a.zip".into()] });
         assert_eq!(app.screen(), Screen::FileJob);
         assert_eq!(tap(&mut app, &f, &i, Action::StopJob), vec![Effect::StopJob]);

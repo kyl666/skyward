@@ -947,7 +947,7 @@ impl App {
                     fx.push(Effect::Merge);
                 }
             }
-            Confirm::DeleteEntry => fx.push(Effect::Delete(vec![self.entry_path()])),
+            Confirm::DeleteEntries => fx.push(Effect::Delete(vec![self.entry_path()])),
             Confirm::DeleteEntries => fx.push(Effect::Delete(self.ticked_paths())),
             // The partition has to be open; whether its users have unlocked
             // their own files makes no difference.
@@ -1001,7 +1001,7 @@ impl App {
                     self.refresh();
                 }
             }
-            Confirm::DeleteEntry => {
+            Confirm::DeleteEntries => {
                 if let Some(i) = self.state.asking_delete_module {
                     fx.push(Effect::ModuleDelete(i));
                     self.state.asking_delete_module = None;
